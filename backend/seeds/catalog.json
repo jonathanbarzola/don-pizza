@@ -1,0 +1,26 @@
+{
+  "source": "https://www.rappi.com.pe/restaurantes/59786-don-pizza",
+  "observed": "2026-12-25",
+  "branches": [
+    ["olimpo", "Los Quechuas", "Av. Los Quechuas 1191", "(01) 435-6168"],
+    ["aviacion", "Aviación", "Av. Aviación 4556", "(01) 260-9500"]
+  ],
+  "demo_zones": [
+    ["Ate","olimpo",500], ["Santa Anita","olimpo",700],
+    ["Surco","aviacion",500], ["San Borja","aviacion",700]
+  ],
+  "reference_products": [
+    ["hawaiana","Pizzas","Hawaiana","32 cm · 8 tajadas. Jamón, piña, mozzarella, aceitunas, pimiento y orégano.",2890],
+    ["vienesa","Pizzas","Vienesa","32 cm · 8 tajadas. Salchicha, tocino, jamón, cebolla, aceitunas y pimiento.",2890],
+    ["paulista","Pizzas","Paulista","32 cm · 8 tajadas. Carne de res, tocino, jamón, salame, cebolla y aceitunas.",2890],
+    ["polly","Pizzas","PollyBacon","32 cm · 8 tajadas. Pollo, tocino, cebolla y aceitunas.",2890],
+    ["canelones","Pastas","Canelones 2 Salsas","Ingredientes por validar.",3790],
+    ["napolitana","Lasañas","Lasaña Napolitana","Ingredientes por validar.",2990],
+    ["carne","Lasañas","Lasaña Carne y Queso","Ingredientes por validar.",3290],
+    ["ajo","Acompañamientos","Pan al ajo clásico","Presentación por validar.",990],
+    ["especial","Acompañamientos","Pan al ajo especial","Presentación por validar.",1390],
+    ["inca","Bebidas","Inca Kola original 500 ml","500 ml",800],
+    ["coca","Bebidas","Coca-Cola original 1.5 L","1.5 L",1500],
+    ["chicha","Bebidas","Chicha 1 L","1 L",1200]
+  ]
+}

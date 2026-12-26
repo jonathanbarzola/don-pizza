@@ -1,0 +1,15 @@
+CREATE TABLE business(id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE branch(id TEXT PRIMARY KEY, business_id TEXT REFERENCES business, name TEXT, address TEXT, phone TEXT);
+CREATE TABLE delivery_zone(id TEXT PRIMARY KEY, branch_id TEXT REFERENCES branch, fee INTEGER CHECK(fee>=0));
+CREATE TABLE category(id TEXT PRIMARY KEY);
+CREATE TABLE product(id TEXT PRIMARY KEY, business_id TEXT REFERENCES business, category TEXT REFERENCES category, name TEXT, detail TEXT, source TEXT, observed TEXT, reference_cents INTEGER);
+CREATE TABLE branch_product(branch_id TEXT REFERENCES branch, product_id TEXT REFERENCES product, cents INTEGER CHECK(cents>0), available INTEGER DEFAULT 1, PRIMARY KEY(branch_id, product_id));
+CREATE TABLE customer(id TEXT PRIMARY KEY, business_id TEXT REFERENCES business, phone TEXT, name TEXT, UNIQUE(business_id,phone));
+CREATE TABLE conversation(id TEXT PRIMARY KEY, customer_id TEXT REFERENCES customer, channel TEXT, paused INTEGER DEFAULT 0, UNIQUE(customer_id,channel));
+CREATE TABLE message(seq INTEGER PRIMARY KEY, conversation_id TEXT REFERENCES conversation, external_id TEXT, role TEXT, body TEXT, created TEXT, UNIQUE(conversation_id,external_id));
+CREATE TABLE cart(id TEXT PRIMARY KEY REFERENCES conversation, revision INTEGER DEFAULT 0, mode TEXT, branch TEXT REFERENCES branch, zone TEXT REFERENCES delivery_zone, address TEXT, payment TEXT);
+CREATE TABLE cart_item(cart_id TEXT REFERENCES cart, product_id TEXT REFERENCES product, qty INTEGER CHECK(qty BETWEEN 1 AND 20), PRIMARY KEY(cart_id,product_id));
+CREATE TABLE orders(id TEXT PRIMARY KEY, conversation_id TEXT REFERENCES conversation, revision INTEGER, status TEXT, branch TEXT REFERENCES branch, mode TEXT, address TEXT, payment TEXT, subtotal INTEGER, fee INTEGER, total INTEGER, created TEXT, customer_confirmed_at TEXT, accepted_at TEXT, UNIQUE(conversation_id,revision));
+CREATE TABLE order_item(order_id TEXT REFERENCES orders, product_id TEXT REFERENCES product, name TEXT, qty INTEGER, cents INTEGER, PRIMARY KEY(order_id,product_id));
+CREATE TABLE order_history(seq INTEGER PRIMARY KEY, order_id TEXT REFERENCES orders, status TEXT, actor TEXT, reason TEXT, created TEXT);
+CREATE TABLE agent_run(id TEXT PRIMARY KEY, conversation_id TEXT REFERENCES conversation, created TEXT, input_tokens INTEGER, output_tokens INTEGER, cost_usd TEXT, latency_ms INTEGER, outcome TEXT);

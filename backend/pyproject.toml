@@ -1,0 +1,23 @@
+[project]
+name = "don-pizza"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.118,<1",
+  "uvicorn>=0.35,<1",
+  "pydantic>=2.11,<3",
+  "sqlalchemy>=2.0,<3",
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-sqlite>=3,<4",
+  "openai>=2,<3",
+  "python-dotenv>=1.1,<2",
+  "azure-identity>=1.21,<2",
+  "httpx>=0.28,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
