@@ -35,7 +35,7 @@ Costo estimado conjunto de USD 0.0045268 con tarifas de referencia de USD 0.40 y
 ## P0 · Fase 2 · WhatsApp (depende de F1)
 - [x] DP-201 Configurar versión de Graph API, número de prueba, túnel HTTPS solo para webhook y secretos.
 - [x] DP-202 Verificar GET y firma de POST sobre bytes originales. Persistir eventos deduplicados antes de responder y procesar en worker.
-- [x] DP-202a Implementar eco de texto, estados de entrega y verificación de la suscripción con Graph. [Guía local](docs/whatsapp.md).
+- [x] DP-202a Implementar eco de texto, estados de entrega y verificación de la suscripción con Graph. [Guía local](GETTING_STARTED.md#6-verificar-el-callback-y-probar-el-eco).
 - [x] DP-202b Validar entrega real de «Hola» desde el teléfono autorizado antes de conectar LangGraph. Meta notificó entrega y el destinatario confirmó la recepción.
 - [x] DP-202c Conectar el canal de texto al grafo y a la bandeja. Pasaron 42 pruebas sin conexión externa y la prueba de recomendación y recojo con Azure real, webhook firmado y transporte de salida simulado.
 - [x] DP-202d Confirmar el acuse de entrega de una recomendación generada por Azure en el chat real.
